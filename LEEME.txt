@@ -1,0 +1,18 @@
+JOBE RESTAURANTE — APP DE PEDIDOS
+
+Incluye:
+- Menú basado en las cuatro imágenes proporcionadas, con precios en MXN.
+- Categorías y buscador.
+- Carrito con cantidades y subtotal.
+- Formulario de cliente y envío a domicilio o recoger.
+- Pedido armado para enviarse por WhatsApp.
+- Configuración del número del negocio desde el engrane (se guarda en el dispositivo).
+- Diseño adaptable a celular y computadora, con PWA instalable y caché básica.
+
+IMPORTANTE:
+1. Antes de publicar, abre la app y toca el engrane.
+2. Configura el WhatsApp del restaurante con código de país y solo números (ejemplo de México: 521XXXXXXXXXX; usa el formato vigente de tu cuenta).
+3. Sube TODOS los archivos juntos a un hosting con HTTPS (por ejemplo GitHub Pages, Netlify o Vercel).
+4. Para instalarla como app, abre la dirección publicada en Chrome Android y elige "Añadir a pantalla de inicio" o "Instalar".
+
+No se incluyó tarifa de envío porque no aparece en el menú; la app indica que se confirma por WhatsApp. Los sabores, extras y preferencias se pueden especificar en las indicaciones del pedido.
