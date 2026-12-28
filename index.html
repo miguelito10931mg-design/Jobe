@@ -6,14 +6,17 @@
 <meta name="theme-color" content="#ef3038">
 <title>Jobe Restaurante</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header>
-  <a class="brand" href="#"><b class="logo">J<small>JOBE</small></b><span><strong>JOBE RESTAURANTE</strong><small>CON EL SABOR CASERO QUE TANTO NOS GUSTA</small></span></a>
+  <a class="brand" href="#"><b class="logo" id="brandLogo">J<small>JOBE</small></b><span><strong id="brandName">JOBE RESTAURANTE</strong><small id="brandSlogan">CON EL SABOR CASERO QUE TANTO NOS GUSTA</small></span></a>
   <button id="adminBtn" title="Perfil del admin" aria-label="Perfil del admin">👤</button>
 </header>
+<div id="statusBar" class="statusbar" style="display:none"></div>
+<div id="promoBar" class="promobar" style="display:none"></div>
 <main>
   <section class="hero">
     <div>
@@ -21,6 +24,7 @@
       <h1>Tu antojo.<br><em>Nuestra especialidad.</em></h1>
       <p>Hamburguesas, dogos, boneless y mucho más. Pide fácil y recibe en casa.</p>
       <a href="#menu">VER MENÚ ↓</a>
+      <button id="installBtn" class="installbtn" style="display:none">📲 Instalar app</button>
     </div>
     <div class="herofood">🍔<i>✦</i><b>SABOR<br>CASERO</b></div>
   </section>
@@ -34,22 +38,15 @@
       <div><label>ELIGE TUS FAVORITOS</label><h2>Nuestro menú</h2></div>
       <input id="search" placeholder="⌕  Buscar antojo...">
     </div>
-    <nav id="cats">
-      <button class="active" data-cat="Todos">Todo</button>
-      <button data-cat="Dogos">🌭 Dogos</button>
-      <button data-cat="Hamburguesas">🍔 Burgers</button>
-      <button data-cat="Alitas y boneless">🍗 Alitas</button>
-      <button data-cat="Papas">🍟 Papas</button>
-      <button data-cat="Complementos">🧀 Complementos</button>
-      <button data-cat="Bebidas">🥤 Bebidas</button>
-    </nav>
+    <nav id="cats"></nav>
     <div id="products"></div>
   </section>
 </main>
 <footer>
   <b class="logo">J<small>JOBE</small></b>
   <h3>Con el sabor casero<br>que tanto nos gusta.</h3>
-  <p>Todos nuestros precios incluyen IVA.</p>
+  <p id="footerInfo">Todos nuestros precios incluyen IVA.</p>
+  <p class="version">Versión 4.0</p>
 </footer>
 <button id="cartFab">🛒 Mi pedido <b id="count">0</b></button>
 
@@ -59,14 +56,16 @@
     <div class="top"><div><label>TU ORDEN</label><h2>Tu pedido</h2></div><button class="x" data-close="cartShade">×</button></div>
     <div id="cartItems"></div>
     <div class="bottom">
-      <p>Subtotal <strong id="total">$0</strong></p>
-      <small>El costo de envío se confirma por WhatsApp.</small>
+      <p>Subtotal <strong id="subtotal">$0</strong></p>
+      <p class="shiprow" id="shipRow" style="display:none">Envío <strong id="shipCost">$0</strong></p>
+      <p>Total <strong id="total">$0</strong></p>
+      <small id="shipNote">El costo de envío se confirma por WhatsApp.</small>
       <button id="continue">Continuar por WhatsApp →</button>
     </div>
   </aside>
 </div>
 
-<!-- Personalizar producto: sabores y extras por platillo -->
+<!-- Personalizar producto -->
 <div class="shade" id="optionsShade">
   <section class="modal">
     <div class="top"><div><label>PERSONALIZA TU PLATILLO</label><h2 id="optTitle">Producto</h2></div><button class="x" data-close="optionsShade">×</button></div>
@@ -89,6 +88,7 @@
 <div class="shade" id="formShade">
   <section class="modal">
     <div class="top"><div><label>ÚLTIMO PASO</label><h2>Datos de entrega</h2></div><button class="x" data-close="formShade">×</button></div>
+    <div id="orderSummary" class="summary"></div>
     <form id="orderForm">
       <label>Tu nombre<input name="name" required placeholder="¿Cómo te llamas?"></label>
       <label>Tipo de pedido
@@ -111,53 +111,144 @@
         <input name="cash" id="cashAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="Ej.: 500">
         <small class="hint" id="changeHint"></small>
       </label>
+      <div id="transferBox" class="transferbox" style="display:none">
+        <b>Datos para transferencia</b>
+        <pre id="transferData"></pre>
+        <button type="button" class="btn btn2" id="copyTransfer">Copiar datos</button>
+      </div>
       <label>Indicaciones del pedido
         <textarea name="notes" placeholder="Algo más que debamos saber de tu pedido en general"></textarea>
       </label>
       <button>Enviar pedido por WhatsApp ↗</button>
-      <small>El restaurante confirmará disponibilidad y costo de envío.</small>
+      <small id="formNote">El restaurante confirmará disponibilidad y costo de envío.</small>
     </form>
   </section>
 </div>
 
-<!-- Perfil del admin: aquí vive el engrane, el cliente no lo ve -->
+<!-- Perfil del admin: negocio, horario, envío, pago, promo y menú -->
 <div class="shade" id="adminShade">
-  <section class="modal">
+  <section class="adminpage">
     <div class="top"><div><label>PERFIL DEL ADMIN</label><h2 id="adminTitle">Acceso admin</h2></div><button class="x" data-close="adminShade">×</button></div>
+    <p id="cloudStatus" class="cloudstatus">Revisando conexión…</p>
 
     <div id="adminLogin">
-      <label>PIN del admin
-        <input id="adminPin" type="password" inputmode="numeric" placeholder="PIN de 4 dígitos">
-      </label>
-      <button class="btn" id="adminEnter">Entrar</button>
-      <small class="hint">Solo el admin entra aquí. El cliente no ve esta configuración.</small>
+      <div id="cloudLogin" style="display:none">
+        <label>Correo del admin<input id="adminEmail" type="email" placeholder="admin@ejemplo.com" autocomplete="username"></label>
+        <label>Contraseña<input id="adminPass" type="password" placeholder="Tu contraseña" autocomplete="current-password"></label>
+        <button class="btn" id="adminEnterCloud">Entrar con mi cuenta</button>
+      </div>
+      <div id="localLogin">
+        <label>PIN del admin
+          <input id="adminPin" type="password" inputmode="numeric" placeholder="PIN de 4 dígitos">
+        </label>
+        <button class="btn" id="adminEnter">Entrar</button>
+        <small class="hint" id="localLoginHint">Modo local: los cambios se guardan solo en este celular. Conecta la nube (GUIA-FIREBASE.txt) para que se actualicen en todos los clientes.</small>
+      </div>
     </div>
 
     <div id="adminPanel" style="display:none">
-      <h3 class="adminh">⚙ WhatsApp del negocio</h3>
-      <label>Número con código de país
-        <input id="phone" placeholder="Ej. 5212291234567" inputmode="tel">
-      </label>
-      <small class="hint">Solo números. Para México normalmente inicia con 52.</small>
-      <button class="btn" id="savePhone">Guardar número</button>
+      <h3 class="adminh">🏪 Negocio</h3>
+      <label>Nombre<input id="cfgNombre"></label>
+      <label>Slogan<input id="cfgSlogan"></label>
+      <label>⚙ WhatsApp del negocio (con código de país)<input id="cfgTelefono" inputmode="tel" placeholder="Ej. 5212291234567"></label>
+      <label>Dirección<input id="cfgDireccion" placeholder="Calle, colonia, ciudad"></label>
+      <label>Logo (link de imagen, opcional)<input id="cfgLogo" placeholder="https://…"></label>
+      <label>Color principal<input id="cfgColor" type="color"></label>
 
-      <h3 class="adminh">🔗 Link para clientes</h3>
-      <small class="hint">El número se guarda en este dispositivo. Para que los pedidos de tus clientes lleguen a ese WhatsApp, comparte este link: al abrirlo, su celular queda configurado solo. Si cambias el número, comparte el link nuevo.</small>
+      <h3 class="adminh">🕐 Horario</h3>
+      <label class="check"><input type="checkbox" id="cfgControlHorario"> Controlar horario (cerrado = no se puede pedir)</label>
+      <div class="twocol">
+        <label>Abre<input id="cfgAbre" type="time"></label>
+        <label>Cierra<input id="cfgCierra" type="time"></label>
+      </div>
+      <label class="check"><input type="checkbox" id="cfgCerradoManual"> Cerrado ahora (manual, ej. día festivo)</label>
+      <label>Tiempo estimado de entrega<input id="cfgTiempo" placeholder="30-45 min"></label>
+
+      <h3 class="adminh">🛵 Envío</h3>
+      <label class="check"><input type="checkbox" id="cfgEnvioActivo"> Cobrar envío con tarifa fija (total final en la app)</label>
+      <div class="twocol">
+        <label>Tarifa de envío $<input id="cfgTarifa" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label>Pedido mínimo $<input id="cfgMinimo" type="number" min="0" step="any" inputmode="decimal"></label>
+      </div>
+      <label>Envío gratis desde $ (0 = nunca)<input id="cfgGratisDesde" type="number" min="0" step="any" inputmode="decimal"></label>
+
+      <h3 class="adminh">💳 Pago y promo</h3>
+      <label>Datos de transferencia (se muestran al cliente)
+        <textarea id="cfgTransferencia" placeholder="Banco, CLABE, nombre…"></textarea>
+      </label>
+      <label class="check"><input type="checkbox" id="cfgPromoActiva"> Mostrar promo arriba del menú</label>
+      <label>Texto de la promo<input id="cfgPromoTexto" placeholder="🔥 2x1 en alitas los martes"></label>
+
+      <button class="btn" id="saveConfig">💾 Guardar cambios del negocio</button>
+
+      <h3 class="adminh">🍽️ Menú: precios, agotados y platillos</h3>
+      <label>Platillo a editar
+        <select id="prodSelect"></select>
+      </label>
+      <button class="btn btn2" id="newProduct">➕ Nuevo platillo</button>
+      <div id="prodEditor">
+        <label>Nombre<input id="prodNombre"></label>
+        <div class="twocol">
+          <label>Precio $<input id="prodPrecio" type="number" min="0" step="any" inputmode="decimal"></label>
+          <label>Emoji<input id="prodEmoji" maxlength="4"></label>
+        </div>
+        <label>Descripción<textarea id="prodDesc"></textarea></label>
+        <label>Categoría
+          <select id="prodCategoria"></select>
+        </label>
+        <label>Nueva categoría (opcional, si la escribes se crea)<input id="prodCategoriaNueva" placeholder="Ej.: Combos"></label>
+        <label>Foto (link de imagen, opcional)<input id="prodFoto" placeholder="https://…"></label>
+        <label>Opciones del platillo
+          <select id="prodOpciones">
+            <option value="ninguna">Sin opciones</option>
+            <option value="sabores1">1 sabor (alitas/boneless)</option>
+            <option value="sabores2">Hasta 2 sabores</option>
+            <option value="sabores3">Hasta 3 sabores</option>
+            <option value="sabores4">Hasta 4 sabores</option>
+            <option value="xxl">Tamaño XXL +$47 (hamburguesa)</option>
+            <option value="sabores1+xxl">1 sabor + tamaño XXL</option>
+            <option value="topping">Elegir topping/aderezo</option>
+            <option value="agua">Sabor de agua (limonada/naranjada)</option>
+            <option value="frappe">Sabor de frappé</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="prodDisponible"> Disponible (desmarca = agotado)</label>
+        <button class="btn" id="saveProduct">💾 Guardar platillo</button>
+        <button class="btn btn2 danger" id="deleteProduct">🗑️ Eliminar platillo</button>
+      </div>
+
+      <h3 class="adminh">🔗 Link y QR para clientes</h3>
+      <small class="hint">Comparte este link o imprime el QR para mesas y volantes. El cliente abre y ya puede pedir.</small>
       <input id="customerLink" readonly>
       <button class="btn btn2" id="copyLink">Copiar link para clientes</button>
+      <div class="qrbox"><img id="qrImg" alt="Código QR del menú"><small>QR del menú para imprimir</small></div>
 
-      <h3 class="adminh">🔒 Cambiar PIN</h3>
-      <label>Nuevo PIN
-        <input id="newPin" type="password" inputmode="numeric" placeholder="Nuevo PIN de 4 dígitos">
-      </label>
-      <button class="btn btn2" id="savePin">Guardar PIN</button>
+      <h3 class="adminh">🔒 Seguridad y respaldo</h3>
+      <div id="pinBox">
+        <label>Nuevo PIN (modo local)<input id="newPin" type="password" inputmode="numeric" placeholder="Nuevo PIN de 4 dígitos"></label>
+        <button class="btn btn2" id="savePin">Guardar PIN</button>
+      </div>
+      <button class="btn btn2" id="resetMenu">↩️ Restaurar menú de fábrica</button>
       <button class="btn btn2" id="adminLogout">Cerrar sesión admin</button>
     </div>
   </section>
 </div>
 
 <div id="toast"></div>
+<script src="config.js"></script>
 <script src="app.js"></script>
-<script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));</script>
+<script>
+if ('serviceWorker' in navigator) {
+  addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').then(reg => reg.update());
+    let reloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (reloading) return;
+      reloading = true;
+      location.reload();
+    });
+  });
+}
+</script>
 </body>
 </html>

@@ -20,3 +20,37 @@
 .adminh{font:700 17px Oswald;margin:24px 0 4px}
 #customerLink{display:block;width:100%;margin-top:10px;border:1px solid #e8dfdb;border-radius:11px;padding:13px;font:13px 'DM Sans';background:#fff8f5;color:#514844}
 #adminBtn{font-size:18px}
+.version{opacity:.55;font-size:11px}
+
+/* v4: nube + admin completo */
+.statusbar{text-align:center;font-weight:800;font-size:13px;padding:9px 14px}
+.statusbar.open{background:#e7f8ee;color:#137333}
+.statusbar.closed{background:#fdecea;color:#b3261e}
+.promobar{text-align:center;font-weight:800;font-size:14px;padding:11px 14px;background:#191716;color:#ffb52d}
+.installbtn{display:inline-block;margin-left:10px;border:2px solid var(--r);background:white;color:var(--r);border-radius:30px;padding:12px 18px;font-weight:800;font-size:13px}
+.card.soldout{opacity:.55}
+.soldouttag{font-weight:800;color:#b3261e;font-size:13px;background:#fdecea;border-radius:20px;padding:7px 12px}
+.emoji.photo{overflow:hidden;padding:0}
+.emoji.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.logo img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.shiprow{font-size:14px!important}
+.summary{border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-top:16px;background:#fff8f5}
+.summary:empty{display:none}
+.summary div{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:3px 0}
+.summary .sumtotal{border-top:1px solid var(--line);margin-top:7px;padding-top:9px;font-size:16px}
+.transferbox{border:1px solid var(--line);border-radius:14px;padding:14px;margin:16px 0;background:#fff8f5}
+.transferbox pre{white-space:pre-wrap;font:13px 'DM Sans';margin:8px 0 2px}
+.adminpage{background:#fff;width:min(720px,100%);height:100%;overflow:auto;margin-left:auto;padding:25px;animation:slide .2s}
+.cloudstatus{border-radius:12px;padding:12px 14px;font-size:13px;font-weight:700;line-height:1.5}
+.cloudstatus.ok{background:#e7f8ee;color:#137333}
+.cloudstatus.warn{background:#fff4e0;color:#8a5a00}
+.adminpage label{display:block;color:#514844;margin:14px 0;font:700 12px 'DM Sans'}
+.adminpage input,.adminpage textarea,.adminpage select{display:block;width:100%;margin-top:7px;border:1px solid #e8dfdb;border-radius:11px;padding:13px;font:14px 'DM Sans';outline-color:var(--r);background:white}
+.adminpage label.check{display:flex;align-items:center;gap:10px;font-size:14px}
+.adminpage label.check input{width:22px;height:22px;margin:0;accent-color:var(--r)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn.danger{background:#fdecea;color:#b3261e}
+.qrbox{text-align:center;margin:16px 0}
+.qrbox img{width:200px;height:200px}
+.qrbox small{display:block;color:#888;margin-top:6px}
+@media(max-width:680px){.adminpage{padding:20px 16px 40px}}

@@ -1,25 +1,33 @@
-JOBE RESTAURANTE — APP DE PEDIDOS (v3)
+JOBE RESTAURANTE — APP DE PEDIDOS v4.0 (NUBE + ADMIN COMPLETO)
 
-Cambios v3 (mejoras 1, 2 y 3):
-1) Sabores y extras por platillo: al agregar, el cliente elige sabores de alitas/boneless (según tamaño), tamaño XXL +$47 en hamburguesas, topping, sabor de agua/frappé y nota por platillo. Todo sale debajo de ese producto en WhatsApp.
-2) El engrane ya no se ve al cliente: vive en el perfil del admin (botón 👤 arriba, PIN inicial 1234, cambiable adentro). Ahí el admin modifica el WhatsApp del negocio y copia el LINK PARA CLIENTES: quien abre ese link queda configurado solo en su celular. Si cambia el número, debe compartir el link nuevo. Ojo: el cambio se guarda en el dispositivo del admin; sin servidor no se actualiza solo en celulares que ya tenían el link viejo. El número también puede dejarse fijo en el código (DEFAULT_PHONE en app.js).
-3) Forma de pago: efectivo (con cuánto paga y cambio calculado), transferencia o tarjeta. Sale en su sección PAGO en WhatsApp.
+QUÉ TRAE LA v4
+- Admin completo en 👤: negocio (nombre, slogan, WhatsApp, dirección,
+  logo, color), horario abierto/cerrado, envío (tarifa, mínimo, gratis
+  desde), datos de transferencia, promo y menú completo: precios,
+  agotados, fotos por link, agregar/editar/eliminar platillos y
+  categorías, opciones por platillo (sabores, XXL, topping...).
+- Nube Firebase: con la nube conectada, los cambios del admin se
+  actualizan en vivo en todos los clientes. El admin entra con
+  correo y contraseña. Guía paso a paso en GUIA-FIREBASE.txt y
+  reglas listas en firestore.rules.
+- Sin nube: modo local/demo (PIN 1234, cambiable), cambios solo en
+  ese celular. Sirve para enseñarla y probarla.
+- Cliente: banner abierto/cerrado y promo, total final con envío,
+  resumen antes de enviar, datos de transferencia con copiar,
+  botón Instalar app, iconos 192/512, actualización automática
+  (red primero) y versión visible al pie: Versión 4.0.
+- QR y link para clientes en el admin, para mesas y volantes.
+- Plantilla para vender a otros restaurantes: todo lo del negocio
+  vive en config.js (id, negocio, horario, envío, menú). Clonar =
+  copiar carpeta, cambiar config.js, subir a otro link.
 
-Cambios v2: el pedido que llega a WhatsApp va ordenado por secciones (productos numerados con precio c/u y total por renglón, total, datos del cliente). Si el cliente elige recoger en el local, el campo de dirección se oculta y ya no se manda en el mensaje. Las indicaciones ya no se mezclan con las referencias de la casa.
+PARA PUBLICAR
+1. Conecta la nube siguiendo GUIA-FIREBASE.txt (una sola vez).
+2. Sube TODOS los archivos juntos a GitHub (Vercel publica solo)
+   o a cualquier hosting HTTPS.
+3. Entra como admin (👤), guarda los datos reales del restaurante
+   y comparte el link/QR con los clientes.
 
-Incluye:
-- Menú basado en las cuatro imágenes proporcionadas, con precios en MXN.
-- Categorías y buscador.
-- Carrito con cantidades y subtotal.
-- Formulario de cliente y envío a domicilio o recoger.
-- Pedido armado para enviarse por WhatsApp.
-- Configuración del número del negocio desde el engrane (se guarda en el dispositivo).
-- Diseño adaptable a celular y computadora, con PWA instalable y caché básica.
-
-IMPORTANTE:
-1. Antes de publicar, abre la app, toca 👤 y entra al perfil del admin (PIN inicial 1234; cámbialo adentro).
-2. En ⚙ WhatsApp del negocio configura el número del restaurante con código de país y solo números (ejemplo de México: 521XXXXXXXXXX) y comparte el link para clientes que genera el panel.
-3. Sube TODOS los archivos juntos a un hosting con HTTPS (por ejemplo GitHub Pages, Netlify o Vercel).
-4. Para instalarla como app, abre la dirección publicada en Chrome Android y elige "Añadir a pantalla de inicio" o "Instalar".
-
-No se incluyó tarifa de envío porque no aparece en el menú; la app indica que se confirma por WhatsApp. Los sabores, extras y preferencias se pueden especificar en las indicaciones del pedido.
+ARCHIVOS: index.html, styles.css, config.js, app.js, manifest.json,
+sw.js, icon.svg, icon-192.png, icon-512.png, firestore.rules,
+GUIA-FIREBASE.txt, LEEME.txt

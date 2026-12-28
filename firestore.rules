@@ -1,0 +1,17 @@
+rules_version = '2';
+// Reglas para la app de restaurantes (nube + admin).
+// - Cualquiera puede LEER la configuración/menú (los clientes).
+// - Solo el correo admin autorizado puede ESCRIBIR.
+// Publicadas el 2026-12-28 en el proyecto restaurantes-app-6a3f0.
+// Para otro restaurante, agrega su correo admin a la lista y republica.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /restaurantes/{restauranteId} {
+      allow read: if true;
+      allow write: if request.auth != null
+        && request.auth.token.email in [
+          'miguelito10931mg@gmail.com'
+        ];
+    }
+  }
+}

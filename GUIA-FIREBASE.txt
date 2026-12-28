@@ -1,0 +1,57 @@
+CONECTAR LA NUBE (FIREBASE) — una sola vez, gratis (plan Spark)
+================================================================
+Con la nube conectada, lo que el admin cambie (número, precios,
+agotados, horario, envío, promo) se actualiza solo en el celular
+de todos los clientes. Sin nube, la app funciona en modo local.
+
+PASO 1. Crear el proyecto
+1. Entra a https://console.firebase.google.com con tu cuenta Google.
+2. "Crear un proyecto" -> nombre: restaurantes-app (o el que quieras).
+3. Plan Spark (gratis), sin tarjeta. Google Analytics: opcional, apágalo.
+
+PASO 2. Registrar la app web y copiar la configuración
+1. En la pantalla principal del proyecto toca el icono </> (Web).
+2. Apodo: restaurantes. NO marques Firebase Hosting.
+3. Te muestra un bloque firebaseConfig = { apiKey: "...", ... }.
+   Copia ese bloque completo y pásaselo a Titi, o pégalo tú en
+   config.js donde dice:  firebase: null,
+   Debe quedar:  firebase: { apiKey: "...", authDomain: "...", ... },
+   (Esa configuración no es secreta; la seguridad la dan las reglas.)
+
+PASO 3. Activar el acceso del admin (correo y contraseña)
+1. Menú izquierdo: Compilación -> Authentication -> Comenzar.
+2. Pestaña "Método de acceso" -> Correo electrónico/contraseña -> Activar.
+3. Pestaña "Usuarios" -> Agregar usuario: correo y contraseña del
+   admin del restaurante (ej. admin@jobe.com). Esa es su llave.
+
+PASO 4. Crear la base de datos
+1. Menú izquierdo: Compilación -> Firestore Database -> Crear base de datos.
+2. Modo de producción, ubicación nam5 (o la más cercana).
+3. Pestaña "Reglas": borra lo que haya, pega el contenido del
+   archivo firestore.rules de este paquete, cambia el correo
+   admin@ejemplo.com por el correo del admin del Paso 3,
+   y toca "Publicar".
+
+PASO 5. Primer guardado
+1. Sube los archivos de la app a GitHub/Vercel como siempre.
+2. Abre la app, toca 👤 y entra con el correo y contraseña del admin.
+3. Revisa negocio/horario/envío/menú y toca "Guardar cambios".
+   Eso crea el restaurante en la nube.
+4. Prueba: cambia un precio en el admin y abre la app en otro
+   celular; el precio nuevo aparece solo, sin recargar a mano.
+
+VENDER A OTRO RESTAURANTE (clonar)
+- Copia la carpeta completa y en config.js cambia:
+  id: "otro-restaurante" (único, sin espacios), negocio y menú.
+- El mismo proyecto Firebase sirve para todos: cada restaurante
+  es un documento restaurantes/<id> y su admin entra con su correo.
+  Agrega su correo a la lista de firestore.rules y republica.
+- Sube la copia a un repo/proyecto nuevo (otro link para ese cliente).
+
+NOTAS
+- Plan Spark gratis alcanza de sobra para restaurantes chicos
+  (lecturas de menú y guardados del admin son muy pocos).
+- Las fotos de platillos van por link de imagen (pega la URL en
+  el admin). No se usa Firebase Storage para no pedir tarjeta.
+- Si el admin olvida su contraseña: Authentication -> Usuarios
+  -> menú del usuario -> Restablecer contraseña.
