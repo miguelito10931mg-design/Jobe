@@ -1,4 +1,11 @@
-JOBE RESTAURANTE — APP DE PEDIDOS
+JOBE RESTAURANTE — APP DE PEDIDOS (v3)
+
+Cambios v3 (mejoras 1, 2 y 3):
+1) Sabores y extras por platillo: al agregar, el cliente elige sabores de alitas/boneless (según tamaño), tamaño XXL +$47 en hamburguesas, topping, sabor de agua/frappé y nota por platillo. Todo sale debajo de ese producto en WhatsApp.
+2) El engrane ya no se ve al cliente: vive en el perfil del admin (botón 👤 arriba, PIN inicial 1234, cambiable adentro). Ahí el admin modifica el WhatsApp del negocio y copia el LINK PARA CLIENTES: quien abre ese link queda configurado solo en su celular. Si cambia el número, debe compartir el link nuevo. Ojo: el cambio se guarda en el dispositivo del admin; sin servidor no se actualiza solo en celulares que ya tenían el link viejo. El número también puede dejarse fijo en el código (DEFAULT_PHONE en app.js).
+3) Forma de pago: efectivo (con cuánto paga y cambio calculado), transferencia o tarjeta. Sale en su sección PAGO en WhatsApp.
+
+Cambios v2: el pedido que llega a WhatsApp va ordenado por secciones (productos numerados con precio c/u y total por renglón, total, datos del cliente). Si el cliente elige recoger en el local, el campo de dirección se oculta y ya no se manda en el mensaje. Las indicaciones ya no se mezclan con las referencias de la casa.
 
 Incluye:
 - Menú basado en las cuatro imágenes proporcionadas, con precios en MXN.
@@ -10,8 +17,8 @@ Incluye:
 - Diseño adaptable a celular y computadora, con PWA instalable y caché básica.
 
 IMPORTANTE:
-1. Antes de publicar, abre la app y toca el engrane.
-2. Configura el WhatsApp del restaurante con código de país y solo números (ejemplo de México: 521XXXXXXXXXX; usa el formato vigente de tu cuenta).
+1. Antes de publicar, abre la app, toca 👤 y entra al perfil del admin (PIN inicial 1234; cámbialo adentro).
+2. En ⚙ WhatsApp del negocio configura el número del restaurante con código de país y solo números (ejemplo de México: 521XXXXXXXXXX) y comparte el link para clientes que genera el panel.
 3. Sube TODOS los archivos juntos a un hosting con HTTPS (por ejemplo GitHub Pages, Netlify o Vercel).
 4. Para instalarla como app, abre la dirección publicada en Chrome Android y elige "Añadir a pantalla de inicio" o "Instalar".
 

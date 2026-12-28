@@ -1,11 +1,163 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ef3038"><title>Jobe Restaurante</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css"></head><body>
-<header><a class="brand" href="#"><b class="logo">J<small>JOBE</small></b><span><strong>JOBE RESTAURANTE</strong><small>CON EL SABOR CASERO QUE TANTO NOS GUSTA</small></span></a><button id="settings">⚙</button></header>
-<main><section class="hero"><div><label>HECHO PARA DISFRUTAR</label><h1>Tu antojo.<br><em>Nuestra especialidad.</em></h1><p>Hamburguesas, dogos, boneless y mucho más. Pide fácil y recibe en casa.</p><a href="#menu">VER MENÚ ↓</a></div><div class="herofood">🍔<i>✦</i><b>SABOR<br>CASERO</b></div></section>
-<div class="perks"><span>🍟<b>Porciones generosas</b></span><span>🛵<b>Pedidos a domicilio</b></span><span>💬<b>Ordena por WhatsApp</b></span></div>
-<section id="menu"><div class="heading"><div><label>ELIGE TUS FAVORITOS</label><h2>Nuestro menú</h2></div><input id="search" placeholder="⌕  Buscar antojo..."></div><nav id="cats"><button class="active" data-cat="Todos">Todo</button><button data-cat="Dogos">🌭 Dogos</button><button data-cat="Hamburguesas">🍔 Burgers</button><button data-cat="Alitas y boneless">🍗 Alitas</button><button data-cat="Papas">🍟 Papas</button><button data-cat="Complementos">🧀 Complementos</button><button data-cat="Bebidas">🥤 Bebidas</button></nav><div id="products"></div></section></main>
-<footer><b class="logo">J<small>JOBE</small></b><h3>Con el sabor casero<br>que tanto nos gusta.</h3><p>Todos nuestros precios incluyen IVA.</p></footer>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ef3038">
+<title>Jobe Restaurante</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#"><b class="logo">J<small>JOBE</small></b><span><strong>JOBE RESTAURANTE</strong><small>CON EL SABOR CASERO QUE TANTO NOS GUSTA</small></span></a>
+  <button id="adminBtn" title="Perfil del admin" aria-label="Perfil del admin">👤</button>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <label>HECHO PARA DISFRUTAR</label>
+      <h1>Tu antojo.<br><em>Nuestra especialidad.</em></h1>
+      <p>Hamburguesas, dogos, boneless y mucho más. Pide fácil y recibe en casa.</p>
+      <a href="#menu">VER MENÚ ↓</a>
+    </div>
+    <div class="herofood">🍔<i>✦</i><b>SABOR<br>CASERO</b></div>
+  </section>
+  <div class="perks">
+    <span>🍟<b>Porciones generosas</b></span>
+    <span>🛵<b>Pedidos a domicilio</b></span>
+    <span>💬<b>Ordena por WhatsApp</b></span>
+  </div>
+  <section id="menu">
+    <div class="heading">
+      <div><label>ELIGE TUS FAVORITOS</label><h2>Nuestro menú</h2></div>
+      <input id="search" placeholder="⌕  Buscar antojo...">
+    </div>
+    <nav id="cats">
+      <button class="active" data-cat="Todos">Todo</button>
+      <button data-cat="Dogos">🌭 Dogos</button>
+      <button data-cat="Hamburguesas">🍔 Burgers</button>
+      <button data-cat="Alitas y boneless">🍗 Alitas</button>
+      <button data-cat="Papas">🍟 Papas</button>
+      <button data-cat="Complementos">🧀 Complementos</button>
+      <button data-cat="Bebidas">🥤 Bebidas</button>
+    </nav>
+    <div id="products"></div>
+  </section>
+</main>
+<footer>
+  <b class="logo">J<small>JOBE</small></b>
+  <h3>Con el sabor casero<br>que tanto nos gusta.</h3>
+  <p>Todos nuestros precios incluyen IVA.</p>
+</footer>
 <button id="cartFab">🛒 Mi pedido <b id="count">0</b></button>
-<div class="shade" id="cartShade"><aside class="drawer"><div class="top"><div><label>TU ORDEN</label><h2>Tu pedido</h2></div><button class="x" data-close="cartShade">×</button></div><div id="cartItems"></div><div class="bottom"><p>Subtotal <strong id="total">$0</strong></p><small>El costo de envío se confirma por WhatsApp.</small><button id="continue">Continuar por WhatsApp →</button></div></aside></div>
-<div class="shade" id="formShade"><section class="modal"><div class="top"><div><label>ÚLTIMO PASO</label><h2>Datos de entrega</h2></div><button class="x" data-close="formShade">×</button></div><form id="orderForm"><label>Tu nombre<input name="name" required placeholder="¿Cómo te llamas?"></label><label>Tipo de pedido<select name="type"><option>A domicilio</option><option>Recoger en el local</option></select></label><label>Dirección<textarea name="address" placeholder="Calle, número, colonia y referencias"></textarea></label><label>Indicaciones<textarea name="notes" placeholder="Referencias, sabores, extras..."></textarea></label><button>Enviar pedido por WhatsApp ↗</button><small>El restaurante confirmará disponibilidad y costo de envío.</small></form></section></div>
-<div class="shade" id="settingsShade"><section class="modal"><div class="top"><div><label>CONFIGURACIÓN</label><h2>WhatsApp del negocio</h2></div><button class="x" data-close="settingsShade">×</button></div><label>Número con código de país<input id="phone" placeholder="Ej. 5212291234567" inputmode="tel"></label><small>Solo números. Para México normalmente inicia con 52. Se guarda en este dispositivo.</small><button id="savePhone">Guardar número</button></section></div><div id="toast"></div>
-<script src="app.js"></script><script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));</script></body></html>
+
+<!-- Carrito -->
+<div class="shade" id="cartShade">
+  <aside class="drawer">
+    <div class="top"><div><label>TU ORDEN</label><h2>Tu pedido</h2></div><button class="x" data-close="cartShade">×</button></div>
+    <div id="cartItems"></div>
+    <div class="bottom">
+      <p>Subtotal <strong id="total">$0</strong></p>
+      <small>El costo de envío se confirma por WhatsApp.</small>
+      <button id="continue">Continuar por WhatsApp →</button>
+    </div>
+  </aside>
+</div>
+
+<!-- Personalizar producto: sabores y extras por platillo -->
+<div class="shade" id="optionsShade">
+  <section class="modal">
+    <div class="top"><div><label>PERSONALIZA TU PLATILLO</label><h2 id="optTitle">Producto</h2></div><button class="x" data-close="optionsShade">×</button></div>
+    <p class="optprice" id="optPrice"></p>
+    <div id="optGroups"></div>
+    <label>Nota para este platillo (opcional)
+      <input id="optNote" placeholder="Ej.: sin cebolla, bien dorado, aderezo aparte">
+    </label>
+    <div class="optqty">
+      <span>Cantidad</span>
+      <div class="qty qtybig">
+        <button type="button" id="optMinus">−</button><b id="optQty">1</b><button type="button" id="optPlus">+</button>
+      </div>
+    </div>
+    <button class="btn" id="optAdd">Agregar a mi pedido</button>
+  </section>
+</div>
+
+<!-- Formulario de entrega y pago -->
+<div class="shade" id="formShade">
+  <section class="modal">
+    <div class="top"><div><label>ÚLTIMO PASO</label><h2>Datos de entrega</h2></div><button class="x" data-close="formShade">×</button></div>
+    <form id="orderForm">
+      <label>Tu nombre<input name="name" required placeholder="¿Cómo te llamas?"></label>
+      <label>Tipo de pedido
+        <select name="type" id="orderType">
+          <option>A domicilio</option>
+          <option>Recoger en el local</option>
+        </select>
+      </label>
+      <label id="addressField">Dirección de entrega
+        <textarea name="address" placeholder="Calle y número, colonia y referencias de la casa"></textarea>
+      </label>
+      <label>Forma de pago
+        <select name="payment" id="paymentType">
+          <option>Efectivo</option>
+          <option>Transferencia</option>
+          <option>Tarjeta</option>
+        </select>
+      </label>
+      <label id="cashField">¿Con cuánto pagas? (opcional)
+        <input name="cash" id="cashAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="Ej.: 500">
+        <small class="hint" id="changeHint"></small>
+      </label>
+      <label>Indicaciones del pedido
+        <textarea name="notes" placeholder="Algo más que debamos saber de tu pedido en general"></textarea>
+      </label>
+      <button>Enviar pedido por WhatsApp ↗</button>
+      <small>El restaurante confirmará disponibilidad y costo de envío.</small>
+    </form>
+  </section>
+</div>
+
+<!-- Perfil del admin: aquí vive el engrane, el cliente no lo ve -->
+<div class="shade" id="adminShade">
+  <section class="modal">
+    <div class="top"><div><label>PERFIL DEL ADMIN</label><h2 id="adminTitle">Acceso admin</h2></div><button class="x" data-close="adminShade">×</button></div>
+
+    <div id="adminLogin">
+      <label>PIN del admin
+        <input id="adminPin" type="password" inputmode="numeric" placeholder="PIN de 4 dígitos">
+      </label>
+      <button class="btn" id="adminEnter">Entrar</button>
+      <small class="hint">Solo el admin entra aquí. El cliente no ve esta configuración.</small>
+    </div>
+
+    <div id="adminPanel" style="display:none">
+      <h3 class="adminh">⚙ WhatsApp del negocio</h3>
+      <label>Número con código de país
+        <input id="phone" placeholder="Ej. 5212291234567" inputmode="tel">
+      </label>
+      <small class="hint">Solo números. Para México normalmente inicia con 52.</small>
+      <button class="btn" id="savePhone">Guardar número</button>
+
+      <h3 class="adminh">🔗 Link para clientes</h3>
+      <small class="hint">El número se guarda en este dispositivo. Para que los pedidos de tus clientes lleguen a ese WhatsApp, comparte este link: al abrirlo, su celular queda configurado solo. Si cambias el número, comparte el link nuevo.</small>
+      <input id="customerLink" readonly>
+      <button class="btn btn2" id="copyLink">Copiar link para clientes</button>
+
+      <h3 class="adminh">🔒 Cambiar PIN</h3>
+      <label>Nuevo PIN
+        <input id="newPin" type="password" inputmode="numeric" placeholder="Nuevo PIN de 4 dígitos">
+      </label>
+      <button class="btn btn2" id="savePin">Guardar PIN</button>
+      <button class="btn btn2" id="adminLogout">Cerrar sesión admin</button>
+    </div>
+  </section>
+</div>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+<script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));</script>
+</body>
+</html>
